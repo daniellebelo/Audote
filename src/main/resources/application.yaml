@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: projeto
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/adocoespet
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
