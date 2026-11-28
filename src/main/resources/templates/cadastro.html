@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AuDote • Cadastrar pet</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="container pagina">
+    <h1>Cadastrar pet para adoção</h1>
+    <p>Preencha as informações para quem está buscando adotar. Campos com * são obrigatórios.</p>
+
+    <form class="formulario" th:action="@{/pet}" method="post" th:object="${pet}"
+          enctype="multipart/form-data" data-cadastro th:attr="data-cidades-url=@{/pet/cidades}">
+        <!-- Faz a tecla Enter cadastrar, em vez de acionar "Carregar cidades" -->
+        <button type="submit" class="oculto" tabindex="-1" aria-hidden="true"></button>
+
+        <p class="erro campo-inteiro" role="alert" th:if="${erro != null}" th:text="${erro}">Erro</p>
+
+        <label class="campo">Nome *
+            <input type="text" th:field="*{nome}" maxlength="50" required>
+        </label>
+        <label class="campo">Espécie *
+            <select th:field="*{especie}" required>
+                <option value="">Selecione</option>
+                <option value="CAO">Cão</option>
+                <option value="GATO">Gato</option>
+            </select>
+        </label>
+        <label class="campo campo-inteiro">Descrição curta *
+            <input type="text" th:field="*{descricao}" maxlength="100" placeholder="Cão • Vira-lata caramelo" required>
+        </label>
+        <div class="campo">
+            <label for="idadeNumero">Idade *</label>
+            <div class="idade">
+                <input type="number" th:field="*{idadeNumero}" min="0" max="40" step="1" placeholder="8" required>
+                <select th:field="*{idadeUnidade}" aria-label="Anos ou meses" required>
+                    <option value="ANOS">Anos</option>
+                    <option value="MESES">Meses</option>
+                </select>
+            </div>
+        </div>
+        <label class="campo">Porte *
+            <select th:field="*{porte}" required>
+                <option value="">Selecione</option>
+                <option value="Pequeno">Pequeno</option>
+                <option value="Médio">Médio</option>
+                <option value="Grande">Grande</option>
+            </select>
+        </label>
+        <label class="campo campo-inteiro">Temperamento
+            <input type="text" th:field="*{temperamento}" maxlength="30" placeholder="Dócil">
+        </label>
+        <div class="campo-inteiro marcas">
+            <label><input type="checkbox" th:field="*{castrado}"> Castrado</label>
+            <label><input type="checkbox" th:field="*{vacinado}"> Vacinado</label>
+        </div>
+        <label class="campo" id="localizacao">Estado *
+            <select th:field="*{estado}" required>
+                <option th:each="uf : ${estados}" th:value="${uf.key}" th:text="${uf.value}">São Paulo</option>
+            </select>
+        </label>
+        <label class="campo">Cidade *
+            <select th:field="*{cidade}" required>
+                <option value="">Selecione</option>
+                <option th:each="c : ${cidades}" th:value="${c}" th:text="${c}">Santos</option>
+            </select>
+        </label>
+        <!-- Sem JavaScript, o botão abaixo recarrega a lista de cidades -->
+        <noscript>
+            <div class="campo-inteiro carregar">
+                <span>Trocou o estado? Atualize a lista de cidades.</span>
+                <button type="submit" class="botao botao-branco" formnovalidate
+                        th:formaction="@{/pet/cidades} + '#localizacao'">Carregar cidades</button>
+            </div>
+        </noscript>
+        <label class="campo campo-inteiro">Foto (JPG ou PNG, até 5 MB)
+            <input type="file" name="arquivo" accept="image/jpeg,image/png">
+        </label>
+        <div class="formulario-acoes">
+            <a class="botao botao-branco" th:href="@{/}">Cancelar</a>
+            <button type="submit" class="botao botao-laranja sombra">Cadastrar pet</button>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>
+

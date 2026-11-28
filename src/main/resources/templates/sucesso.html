@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AuDote • Pet cadastrado</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="container em-breve">
+    <h1>Pet cadastrado!</h1>
+    <p><strong th:text="${pet.nome}">Nome</strong> já aparece na lista de adoção.</p>
+    <a class="botao botao-laranja sombra" th:href="@{/} + '#pets'">Ver pets para adoção</a>
+    <a class="botao botao-branco" th:href="@{/pet}">Cadastrar outro pet</a>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

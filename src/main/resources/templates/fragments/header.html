@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header">
+    <p class="aviso">
+        <svg th:replace="~{fragments/icone :: icone('heart')}"></svg>
+        <span>Adoção responsável: conheça o perfil, a saúde e o comportamento antes de decidir</span>
+    </p>
+
+    <div class="container topo">
+        <a class="logo" th:href="@{/}">
+            <span class="logo-icone"><svg th:replace="~{fragments/icone :: icone('paw')}"></svg></span>
+            <span>
+                <strong class="logo-nome">AuDote</strong>
+                <small>adote um amigo</small>
+            </span>
+        </a>
+
+        <input type="checkbox" class="menu-check" id="menu-check" aria-label="Abrir menu">
+        <label class="menu-botao" for="menu-check">
+            <svg th:replace="~{fragments/icone :: icone('barras')}"></svg>
+        </label>
+
+        <div class="menu">
+            <nav class="nav" aria-label="Principal">
+                <details class="dropdown">
+                    <summary>Adotar <svg th:replace="~{fragments/icone :: icone('chevron')}"></svg></summary>
+                    <ul>
+                        <li><a th:href="@{/(especie='TODOS')} + '#pets'">Ver todos</a></li>
+                        <li><a th:href="@{/(especie='CAO')} + '#pets'">Cães</a></li>
+                        <li><a th:href="@{/(especie='GATO')} + '#pets'">Gatos</a></li>
+                    </ul>
+                </details>
+                <a th:href="@{/} + '#como-funciona'">Como funciona</a>
+            </nav>
+            <div class="acoes">
+                <a class="botao botao-branco" th:href="@{/em-breve}">Entrar</a>
+                <a class="botao botao-laranja sombra" th:href="@{/pet}">
+                    <svg th:replace="~{fragments/icone :: icone('plus')}"></svg> Cadastrar pet
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+</body>
+</html>
+

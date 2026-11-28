@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<body>
+<article th:fragment="card(pet)" class="card" th:attr="data-especie=${pet.especie}">
+    <div class="card-foto">
+        <img th:src="@{${pet.foto}}" th:alt="'Foto de ' + ${pet.nome}" width="1095" height="822" loading="lazy">
+        <span class="selo selo-topo" th:if="${!#strings.isEmpty(pet.selo)}"
+              th:classappend="'cor-' + ${pet.seloCor}" th:text="${pet.selo}">Filhote</span>
+        <span class="selo selo-novo" th:if="${pet.novo}">Novo</span>
+        <label class="favorito">
+            <input type="checkbox" th:checked="${pet.favorito}" th:attr="aria-label='Favoritar ' + ${pet.nome}">
+            <svg th:replace="~{fragments/icone :: icone('heart')}"></svg>
+        </label>
+        <span class="selo selo-distancia" th:if="${!#strings.isEmpty(pet.distancia)}">
+            <svg th:replace="~{fragments/icone :: icone('pin')}"></svg>
+            <span th:text="${pet.distancia}">2,1 km</span>
+        </span>
+    </div>
+
+    <div class="card-corpo">
+        <div class="card-titulo">
+            <div>
+                <h3 th:text="${pet.nome}">Caramelo</h3>
+                <p th:text="${pet.descricao}">Cão • Vira-lata caramelo</p>
+            </div>
+            <span class="selo cor-verde" th:if="${!#strings.isEmpty(pet.temperamento)}">
+                <svg th:replace="~{fragments/icone :: icone('zap')}"></svg>
+                <span th:text="${pet.temperamento}">Dócil</span>
+            </span>
+        </div>
+
+        <ul class="atributos">
+            <li><svg th:replace="~{fragments/icone :: icone('cake')}"></svg><span th:text="${pet.idade}">8 meses</span></li>
+            <li><svg th:replace="~{fragments/icone :: icone('ruler')}"></svg><span th:text="${pet.porte}">Médio • 12kg</span></li>
+        </ul>
+
+        <p class="local">
+            <svg th:replace="~{fragments/icone :: icone('building')}"></svg>
+            <span th:text="${pet.local}">Pinheiros, São Paulo - SP</span>
+        </p>
+
+        <div class="card-acoes">
+            <!-- TODO back-end: apontar para as rotas de adoção e de conversa -->
+            <a class="botao botao-laranja" th:href="@{/em-breve}">Quero adotar</a>
+            <a class="botao botao-conversa" th:href="@{/em-breve}" th:attr="aria-label='Conversar sobre ' + ${pet.nome}">
+                <svg th:replace="~{fragments/icone :: icone('chat')}"></svg>
+            </a>
+        </div>
+    </div>
+</article>
+</body>
+</html>
+

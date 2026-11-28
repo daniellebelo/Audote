@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Repete os filtros atuais como campos escondidos, para que cada formulário
+  da página mantenha os filtros dos outros.
+  Uso: <th:block th:replace="~{fragments/filtros-ocultos :: ocultos('porte idade')}"></th:block>
+  O texto entre aspas lista os campos que o formulário já tem por conta própria.
+-->
+<th:block th:fragment="ocultos(omitir)">
+    <input type="hidden" name="especie" th:value="${f.especie}" th:unless="${#strings.contains(omitir, 'especie')}">
+    <input type="hidden" name="ordem" th:value="${f.ordem}" th:unless="${#strings.contains(omitir, 'ordem')}">
+    <input type="hidden" name="cidade" th:value="${f.cidade}"
+           th:if="${!#strings.isEmpty(f.cidade) and !#strings.contains(omitir, 'cidade')}">
+    <input type="hidden" name="porte" th:value="${f.porte}"
+           th:if="${!#strings.isEmpty(f.porte) and !#strings.contains(omitir, 'porte')}">
+    <input type="hidden" name="idade" th:value="${f.idade}"
+           th:if="${!#strings.isEmpty(f.idade) and !#strings.contains(omitir, 'idade')}">
+    <input type="hidden" name="filtro" th:value="${f.filtro}"
+           th:if="${!#strings.isEmpty(f.filtro) and !#strings.contains(omitir, 'filtro')}">
+    <input type="hidden" name="castrado" value="true"
+           th:if="${f.castrado and !#strings.contains(omitir, 'castrado')}">
+    <input type="hidden" name="vacinado" value="true"
+           th:if="${f.vacinado and !#strings.contains(omitir, 'vacinado')}">
+</th:block>
+</body>
+</html>
