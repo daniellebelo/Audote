@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AuDote • Adotantes</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="container pagina">
+    <div th:replace="~{fragments/mensagem :: mensagem}"></div>
+    <div class="titulo">
+        <h1>Adotantes</h1>
+        <a class="botao botao-laranja sombra" th:href="@{/adotante}">Cadastrar adotante</a>
+    </div>
+
+    <ul class="lista">
+        <li th:each="a : ${adotantes}">
+            <div class="lista-dados">
+                <strong th:text="${a.nome}">Nome</strong>
+                <span th:text="${a.email}">email</span>
+                <span th:text="${a.telefone}">telefone</span>
+            </div>
+            <div class="lista-acoes">
+                <a class="botao botao-branco" th:href="@{/adotante/{id}(id=${a.id})}">Detalhes</a>
+                <a class="botao botao-branco" th:href="@{/adotante/{id}/editar(id=${a.id})}">Editar</a>
+            </div>
+        </li>
+    </ul>
+    <p class="vazio" th:if="${#lists.isEmpty(adotantes)}">Nenhum adotante cadastrado.</p>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

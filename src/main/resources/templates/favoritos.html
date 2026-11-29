@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AuDote • Meus favoritos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="container pagina pagina-larga">
+    <h1>Meus favoritos</h1>
+
+    <div class="grade grade-favoritos" th:if="${!#lists.isEmpty(pets)}">
+        <th:block th:each="pet : ${pets}">
+            <article th:replace="~{fragments/pet-card :: card(${pet})}"></article>
+        </th:block>
+    </div>
+    <div class="vazio" th:if="${#lists.isEmpty(pets)}">
+        <p>Você ainda não tem favoritos. Clique no coração de um pet.</p>
+        <div class="centro"><a class="botao botao-laranja sombra" th:href="@{/} + '#pets'">Ver pets para adoção</a></div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

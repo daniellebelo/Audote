@@ -49,7 +49,7 @@ button,select,summary{cursor:pointer}
 .logo-nome{display:block;font-size:21px;line-height:1.1}
 .logo small{display:block;font-size:12.5px;color:var(--texto-suave)}
 .menu{display:flex;flex:1;align-items:center;justify-content:space-between;gap:16px}
-.nav{display:flex;align-items:center;gap:28px;margin-inline:auto;font-size:15px;font-weight:800}
+.nav{display:flex;align-items:center;gap:22px;margin-inline:auto;font-size:15px;font-weight:800}
 .acoes{display:flex;gap:12px}
 .menu-check{position:absolute;opacity:0;pointer-events:none}
 .menu-botao{display:none;cursor:pointer;width:46px;height:46px;place-items:center;border:var(--borda);border-radius:14px;background:var(--branco);font-size:22px}
@@ -59,6 +59,11 @@ button,select,summary{cursor:pointer}
 .dropdown ul{position:absolute;z-index:20;top:calc(100% + 10px);left:0;min-width:160px;padding:8px;border:var(--borda);border-radius:16px;background:var(--branco);box-shadow:3px 4px 0 var(--marrom)}
 .dropdown li a{display:block;padding:8px 12px;border-radius:10px}
 .dropdown li a:hover{background:var(--areia)}
+
+.dropdown li button{width:100%;padding:8px 12px;border:0;border-radius:10px;background:transparent;font-weight:800;text-align:left}
+.dropdown li button:hover{background:var(--areia)}
+.conta summary{list-style:none}
+.conta ul{right:0;left:auto;min-width:180px}
 
 /* ===== Destaque ===== */
 .hero{display:grid;grid-template-columns:55% 45%;margin-top:24px;border:var(--borda);border-radius:36px;background:var(--amarelo);box-shadow:6px 7px 0 var(--marrom);overflow:hidden}
@@ -97,11 +102,6 @@ select{appearance:none;border:0;background:transparent;font-weight:800}
 .seletor{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-left:16px;border:var(--borda);border-radius:999px;background:var(--branco);font-size:15px;font-weight:800}
 .seletor select{align-self:stretch;padding-right:38px}
 .seletor select+.icone{position:absolute;right:14px;pointer-events:none}
-.mais summary{list-style:none;cursor:pointer}
-.mais summary::-webkit-details-marker{display:none}
-.extras{position:absolute;z-index:15;top:calc(100% + 8px);right:0;display:grid;gap:10px;min-width:220px;padding:16px;border:var(--borda);border-radius:20px;background:var(--branco);box-shadow:3px 4px 0 var(--marrom)}
-.extras label{display:flex;gap:8px;align-items:center}
-.extras input{width:18px;height:18px;accent-color:var(--verde)}
 
 /* ===== Lista de pets ===== */
 .lista-topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 16px}
@@ -114,13 +114,10 @@ select{appearance:none;border:0;background:transparent;font-weight:800}
 .card-foto{position:relative;aspect-ratio:4/3}
 .card-foto img{width:100%;height:100%;object-fit:cover}
 .selo-topo{position:absolute;top:12px;left:12px;padding-inline:13px}
-.selo-novo{position:absolute;top:12px;right:49px;background:var(--verde);color:var(--branco);padding-inline:9px}
-.selo-distancia{position:absolute;left:12px;bottom:12px;padding-inline:10px}
-.favorito{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:36px;height:36px;border:var(--borda);border-radius:50%;background:var(--branco);font-size:16px}
-.favorito{cursor:pointer}
-.favorito input{position:absolute;opacity:0;pointer-events:none}
-.favorito:has(input:checked){background:var(--laranja);color:var(--branco)}
-.favorito:has(input:focus-visible){outline:3px solid var(--verde);outline-offset:2px}
+.favorito{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:36px;height:36px;border:var(--borda);border-radius:50%;background:var(--branco);font-size:16px;cursor:pointer}
+.favorito.ativo{background:var(--laranja);color:var(--branco)}
+.card{scroll-margin-top:16px}
+.selo-novo{position:absolute;top:12px;right:56px;background:var(--verde);color:var(--branco);padding-inline:9px}
 .card-corpo{display:flex;flex:1;flex-direction:column;padding:15px 16px 16px}
 .card-titulo{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .card-titulo h3{font-size:19px}
@@ -133,8 +130,8 @@ select{appearance:none;border:0;background:transparent;font-weight:800}
 .card-acoes .botao-laranja{flex:1}
 .botao-conversa{width:44px;padding:0;background:var(--creme);font-size:18px}
 .botao-ok{color:var(--marrom);min-height:36px;padding:2px 14px;font-size:13px}
-.em-breve{display:grid;justify-items:center;gap:16px;padding-block:96px;text-align:center}
-.em-breve h1{font-size:34px}
+.aviso-pagina{display:grid;justify-items:center;gap:16px;padding-block:96px;text-align:center}
+.aviso-pagina h1{font-size:34px}
 .pagina{max-width:760px;padding-block:24px 48px}
 .pagina h1{font-size:clamp(26px,5vw,34px)}
 .pagina>p{margin-top:8px;color:var(--texto-suave)}
@@ -158,9 +155,36 @@ select{appearance:none;border:0;background:transparent;font-weight:800}
 .faq summary::-webkit-details-marker{display:none}
 .faq details[open] summary .icone{transform:rotate(180deg)}
 .faq details p{padding:0 20px 18px;color:var(--texto-suave)}
+.avisos{display:grid;gap:10px;margin-bottom:16px}
+.avisos:empty{display:none}
+.sucesso{padding:12px 16px;border:var(--borda);border-radius:14px;background:var(--menta)}
+.titulo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.subtitulo{margin-top:32px;font-size:22px}
+.lista{display:grid;gap:14px;margin-top:24px}
+.lista li{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:14px 16px;border:var(--borda);border-radius:20px;background:var(--branco);box-shadow:4px 5px 0 var(--marrom)}
+.lista img{width:72px;height:72px;border-radius:14px;object-fit:cover}
+.lista-dados{display:grid;flex:1;justify-items:start;gap:3px;min-width:150px;overflow-wrap:anywhere;font-size:13.5px}
+.lista-dados strong{font-size:17px}
+.lista-dados a{text-decoration:underline}
+.lista-acoes,.acoes-linha,.status{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px}
+.status select{min-height:46px;padding:8px 14px;border:var(--borda);border-radius:999px;background:var(--creme);appearance:auto}
+.detalhe{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:20px;border:var(--borda);border-radius:26px;background:var(--branco);box-shadow:5px 6px 0 var(--marrom)}
+.detalhe>img{width:100%;aspect-ratio:4/3;border-radius:18px;object-fit:cover}
+.detalhe h1{overflow-wrap:anywhere}
+.bloco{margin-top:20px;padding:20px;border:var(--borda);border-radius:26px;background:var(--branco);box-shadow:5px 6px 0 var(--marrom)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:18px 0 22px;overflow-wrap:anywhere}
+dt{font-weight:900}
+dd{color:var(--texto-suave)}
+.confirmar summary{list-style:none;cursor:pointer}
+.confirmar summary::-webkit-details-marker{display:none}
+.confirmar form{display:grid;gap:8px;max-width:300px;margin-top:10px;font-size:13px}
+.campo small{color:var(--texto-suave)}
+.pagina-larga{max-width:1152px}
+.grade-favoritos{margin-top:24px}
+.card-link{display:block;height:100%}
+.card-acoes .indisponivel{flex:1}
 .vazio{padding:32px;text-align:center;color:var(--texto-suave)}
 .centro{display:flex;justify-content:center;margin-top:28px}
-.botao-carregar{min-height:50px;padding-inline:34px}
 
 /* ===== Como funciona e divulgação ===== */
 .chamadas{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-top:40px;margin-bottom:48px}
@@ -184,22 +208,23 @@ select{appearance:none;border:0;background:transparent;font-weight:800}
 
 /* ===== Rodapé ===== */
 .rodape{background:var(--marrom);color:var(--creme)}
-.rodape-grade{display:grid;grid-template-columns:1.35fr 1.15fr 1.15fr 1fr;gap:24px;padding-block:40px 44px}
+.rodape-grade{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:24px;padding-block:40px 44px}
 .rodape .logo-icone{width:36px;height:36px;border:0;border-radius:50%;box-shadow:none;transform:none;font-size:18px}
 .rodape-marca p{max-width:260px;margin-top:13px;font-size:15px;color:#bfae9f}
 .rodape nav{display:flex;flex-direction:column;align-items:flex-start;gap:7px;font-size:15px;color:#bfae9f}
 .rodape nav h2{font-family:'Nunito',sans-serif;font-weight:900;font-size:15px;color:var(--creme);margin-bottom:4px}
 .rodape nav a:hover{color:var(--creme)}
-.novidades{align-self:start;padding:20px;border-radius:18px;background:var(--creme);color:var(--marrom)}
-.novidades h2{font-size:16px}
-.novidades p{font-size:12.5px;color:var(--texto-suave)}
-.novidades div{display:flex;gap:8px;margin-top:10px}
-.novidades input{flex:1;min-width:0;min-height:36px;padding:0 12px;border:0;border-radius:999px;background:var(--areia);font-size:13px}
-.novidades button{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:var(--laranja);color:var(--branco)}
 .copyright{padding:15px;border-top:1px solid #45332a;text-align:center;font-size:12.5px;color:#8f7d70}
 
 
 /* ===== Responsivo ===== */
+.nav a,.nav summary{white-space:nowrap}
+@media (min-width:1025px) and (max-width:1180px){
+  .topo,.menu{gap:10px}
+  .nav{gap:12px;font-size:13.5px}
+  .acoes{gap:8px}
+  .acoes .botao{padding-inline:13px;font-size:13.5px}
+}
 @media (max-width:1024px){
   .menu-botao{display:grid}
   .menu{display:none;position:absolute;z-index:30;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;padding:20px;border:var(--borda);border-radius:20px;background:var(--branco);box-shadow:4px 5px 0 var(--marrom)}
@@ -210,6 +235,9 @@ select{appearance:none;border:0;background:transparent;font-weight:800}
   .dropdown ul{position:static;margin-top:8px;box-shadow:none}
   .acoes{flex-wrap:wrap}
   .acoes .botao{flex:1}
+  .conta{flex:1}
+  .conta summary{width:100%}
+  .conta ul{position:static}
   .hero{grid-template-columns:1fr}
   .hero-foto{aspect-ratio:16/10;max-height:440px;width:100%}
   .hero-foto>img{object-position:center 30%}
@@ -230,10 +258,8 @@ select{appearance:none;border:0;background:transparent;font-weight:800}
   .especies .botao{flex:1;padding-inline:8px}
   .refinar .seletor{flex:1}
   .refinar .seletor select{flex:1;min-width:0}
-  .mais,.mais summary{width:100%}
   .refinar>.botao{width:100%}
-  .extras{left:0}
-  .grade,.passos,.rodape-grade,.formulario{grid-template-columns:1fr}
+  .grade,.passos,.rodape-grade,.formulario,.detalhe{grid-template-columns:1fr}
   .formulario{padding:20px 16px}
   .formulario-acoes .botao{width:100%}
   .como{padding:24px 18px}

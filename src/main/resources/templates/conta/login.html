@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AuDote • Entrar</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="container pagina">
+    <h1>Entrar</h1>
+    <p>Entre para favoritar, cadastrar pets, ver contatos e pedir uma adoção.</p>
+
+    <form class="formulario" th:action="@{/login}" method="post">
+        <p class="erro campo-inteiro" role="alert" th:if="${erro != null}" th:text="${erro}">Erro</p>
+        <label class="campo campo-inteiro">E-mail
+            <input type="email" name="email" th:value="${email}" maxlength="100" autocomplete="email" required>
+        </label>
+        <label class="campo campo-inteiro">Senha
+            <input type="password" name="senha" autocomplete="current-password" required>
+        </label>
+        <div class="formulario-acoes">
+            <a class="botao botao-branco" th:href="@{/cadastro}">Criar conta</a>
+            <button type="submit" class="botao botao-laranja sombra">Entrar</button>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

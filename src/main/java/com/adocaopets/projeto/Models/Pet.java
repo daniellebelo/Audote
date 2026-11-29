@@ -10,7 +10,6 @@ public class Pet {
     private String seloCor;
     private boolean novo;
     private boolean favorito;
-    private String distancia;
     private String temperamento;
     private Integer idadeNumero;
     private String idadeUnidade;
@@ -18,41 +17,11 @@ public class Pet {
     private String estado;
     private String cidade;
     private String foto;
+    private boolean disponivel = true;
+    private String contatoEmail;
+    private String contatoTelefone;
 
     public Pet() {
-    }
-
-    public Pet(
-            String nome,
-            String especie,
-            String descricao,
-            String selo,
-            String seloCor,
-            boolean novo,
-            boolean favorito,
-            String distancia,
-            String temperamento,
-            Integer idadeNumero,
-            String idadeUnidade,
-            String porte,
-            String estado,
-            String cidade,
-            String foto) {
-        this.nome = nome;
-        this.especie = especie;
-        this.descricao = descricao;
-        this.selo = selo;
-        this.seloCor = seloCor;
-        this.novo = novo;
-        this.favorito = favorito;
-        this.distancia = distancia;
-        this.temperamento = temperamento;
-        this.idadeNumero = idadeNumero;
-        this.idadeUnidade = idadeUnidade;
-        this.porte = porte;
-        this.estado = estado;
-        this.cidade = cidade;
-        this.foto = foto;
     }
 
     /** Texto do cartão, como "8 meses" ou "1 ano". */
@@ -136,14 +105,6 @@ public class Pet {
         this.favorito = favorito;
     }
 
-    public String getDistancia() {
-        return distancia;
-    }
-
-    public void setDistancia(String distancia) {
-        this.distancia = distancia;
-    }
-
     public String getTemperamento() {
         return temperamento;
     }
@@ -198,5 +159,38 @@ public class Pet {
 
     public void setFoto(String foto) {
         this.foto = foto;
+    }
+
+    public boolean isDisponivel() {
+        return disponivel;
+    }
+
+    public void setDisponivel(boolean disponivel) {
+        this.disponivel = disponivel;
+    }
+
+    public String getContatoEmail() {
+        return contatoEmail;
+    }
+
+    public void setContatoEmail(String contatoEmail) {
+        this.contatoEmail = contatoEmail;
+    }
+
+    public String getContatoTelefone() {
+        return contatoTelefone;
+    }
+
+    public void setContatoTelefone(String contatoTelefone) {
+        this.contatoTelefone = contatoTelefone;
+    }
+
+    /** Endereço que abre a conversa no WhatsApp (55 é o código do Brasil). */
+    public String getLinkWhatsapp() {
+        String numero = Contato.numeros(contatoTelefone);
+        if (numero.length() <= 11) {
+            numero = "55" + numero;
+        }
+        return "https://wa.me/" + numero;
     }
 }

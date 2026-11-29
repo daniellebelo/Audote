@@ -11,38 +11,37 @@
 <header th:replace="~{fragments/header :: header}"></header>
 
 <main>
+    <div class="container" th:if="${mensagem != null}" th:insert="~{fragments/mensagem :: mensagem}"></div>
     <!-- Destaque + busca -->
     <section class="container hero">
         <div class="hero-texto">
             <p class="hero-selos">
                 <span class="selo selo-escuro"><svg th:replace="~{fragments/icone :: icone('dog')}"></svg> Cães e gatos para adoção</span>
-                <span class="selo selo-branco">São Paulo • SP</span>
+                <span class="selo selo-branco">Adoção responsável</span>
             </p>
             <h1>Encontre seu <em>novo</em> melhor amigo!</h1>
             <p class="hero-sub">Cães e gatos com perfil completo: fotos, idade, porte e jeito de ser. Filtre e encontre quem combina com você.</p>
 
-            <!-- A busca envia ?cidade=... para a página inicial -->
-            <form class="busca" th:action="@{/}" method="get">
+            <form class="busca" th:action="@{/} + '#pets'" method="get">
                 <label class="busca-cidade">
                     <svg th:replace="~{fragments/icone :: icone('pin')}"></svg>
                     <select name="cidade" aria-label="Cidade">
-                        <option>São Paulo</option>
-                        <option>Santos</option>
-                        <option>Campinas</option>
+                        <option value="">Todas as cidades</option>
+                        <option th:each="c : ${cidades}" th:value="${c}" th:text="${c}"
+                                th:selected="${c == cidade}">Santos - SP</option>
                     </select>
                     <svg th:replace="~{fragments/icone :: icone('chevron')}"></svg>
                 </label>
                 <button class="botao botao-verde" type="submit">
-                    <svg th:replace="~{fragments/icone :: icone('sliders')}"></svg> Buscar
+                    <svg th:replace="~{fragments/icone :: icone('search')}"></svg> Buscar
                 </button>
             </form>
 
             <div class="populares">
                 <span>Popular:</span>
-                <a th:href="@{/(filtro='filhotes')}">Filhotes</a>
-                <a th:href="@{/(filtro='porte-pequeno')}">Porte pequeno</a>
-                <a th:href="@{/(filtro='adultos')}">Adultos</a>
-                <a th:href="@{/(filtro='apartamento')}">Para apartamento</a>
+                <a th:href="@{/(idade='FILHOTE')} + '#pets'">Filhotes</a>
+                <a th:href="@{/(porte='PEQUENO')} + '#pets'">Porte pequeno</a>
+                <a th:href="@{/(idade='ADULTO')} + '#pets'">Adultos</a>
             </div>
         </div>
 
@@ -60,31 +59,31 @@
         <!-- Filtros -->
         <div class="filtros">
             <nav class="especies" aria-label="Espécie">
-                <a class="botao" data-especie="TODOS" th:href="@{/(especie='TODOS',ordem=${ordem})} + '#pets'"
+                <a class="botao" data-especie="TODOS" th:href="@{/(especie='TODOS',cidade=${cidade},porte=${porte},idade=${idade},ordem=${ordem})} + '#pets'"
                    th:attr="aria-current=${especie == 'TODOS' ? 'true' : null}">
                     <svg th:replace="~{fragments/icone :: icone('grid')}"></svg> Todos
                 </a>
-                <a class="botao" data-especie="CAO" th:href="@{/(especie='CAO',ordem=${ordem})} + '#pets'"
+                <a class="botao" data-especie="CAO" th:href="@{/(especie='CAO',cidade=${cidade},porte=${porte},idade=${idade},ordem=${ordem})} + '#pets'"
                    th:attr="aria-current=${especie == 'CAO' ? 'true' : null}">
                     <svg th:replace="~{fragments/icone :: icone('dog')}"></svg> Cães
                 </a>
-                <a class="botao" data-especie="GATO" th:href="@{/(especie='GATO',ordem=${ordem})} + '#pets'"
+                <a class="botao" data-especie="GATO" th:href="@{/(especie='GATO',cidade=${cidade},porte=${porte},idade=${idade},ordem=${ordem})} + '#pets'"
                    th:attr="aria-current=${especie == 'GATO' ? 'true' : null}">
                     <svg th:replace="~{fragments/icone :: icone('cat')}"></svg> Gatos
                 </a>
             </nav>
 
-            <!-- TODO back-end: ler porte, idade, castrado e vacinado no controller -->
-            <form class="refinar" th:action="@{/}" method="get">
+            <form class="refinar" th:action="@{/} + '#pets'" method="get">
                 <input type="hidden" name="especie" th:value="${especie}">
+                <input type="hidden" name="cidade" th:value="${cidade}">
                 <input type="hidden" name="ordem" th:value="${ordem}">
                 <label class="seletor">
                     <svg th:replace="~{fragments/icone :: icone('ruler')}"></svg>
                     <select name="porte" aria-label="Porte">
                         <option value="">Porte</option>
-                        <option value="PEQUENO">Pequeno</option>
-                        <option value="MEDIO">Médio</option>
-                        <option value="GRANDE">Grande</option>
+                        <option value="PEQUENO" th:selected="${porte == 'PEQUENO'}">Pequeno</option>
+                        <option value="MEDIO" th:selected="${porte == 'MEDIO'}">Médio</option>
+                        <option value="GRANDE" th:selected="${porte == 'GRANDE'}">Grande</option>
                     </select>
                     <svg th:replace="~{fragments/icone :: icone('chevron')}"></svg>
                 </label>
@@ -92,33 +91,28 @@
                     <svg th:replace="~{fragments/icone :: icone('cake')}"></svg>
                     <select name="idade" aria-label="Idade">
                         <option value="">Idade</option>
-                        <option value="FILHOTE">Filhote</option>
-                        <option value="ADULTO">Adulto</option>
-                        <option value="IDOSO">Idoso</option>
+                        <option value="FILHOTE" th:selected="${idade == 'FILHOTE'}">Filhote (menos de 1 ano)</option>
+                        <option value="ADULTO" th:selected="${idade == 'ADULTO'}">Adulto (1 a 7 anos)</option>
+                        <option value="IDOSO" th:selected="${idade == 'IDOSO'}">Idoso (8 anos ou mais)</option>
                     </select>
                     <svg th:replace="~{fragments/icone :: icone('chevron')}"></svg>
                 </label>
-                <details class="mais">
-                    <summary class="botao botao-escuro">
-                        <svg th:replace="~{fragments/icone :: icone('sliders')}"></svg> Mais filtros
-                    </summary>
-                    <div class="extras">
-                        <label><input type="checkbox" name="castrado"> Castrado</label>
-                        <label><input type="checkbox" name="vacinado"> Vacinado</label>
-                    </div>
-                </details>
                 <button type="submit" class="botao botao-verde">Aplicar</button>
+                <a class="botao botao-branco" th:href="@{/} + '#pets'">Limpar filtros</a>
             </form>
         </div>
 
         <div class="lista-topo">
-            <h2>Cães e gatos perto de você</h2>
+            <h2>Cães e gatos para adoção</h2>
             <form class="ordenar" th:action="@{/} + '#pets'" method="get">
                 <input type="hidden" name="especie" th:value="${especie}">
+                <input type="hidden" name="cidade" th:value="${cidade}">
+                <input type="hidden" name="porte" th:value="${porte}">
+                <input type="hidden" name="idade" th:value="${idade}">
                 <label for="ordem">Ordenar:</label>
                 <span class="seletor">
                     <select name="ordem" id="ordem">
-                        <option value="proximos">Mais próximos</option>
+                        <option value="recentes">Mais recentes</option>
                         <option value="nome" th:selected="${ordem == 'nome'}">Nome (A–Z)</option>
                     </select>
                     <svg th:replace="~{fragments/icone :: icone('chevron')}"></svg>
@@ -132,19 +126,13 @@
                 <article th:replace="~{fragments/pet-card :: card(${pet})}"></article>
             </th:block>
         </div>
-        <p class="vazio" th:if="${#lists.isEmpty(pets)}">Nenhum pet encontrado por enquanto.</p>
-
-        <div class="centro">
-            <a class="botao botao-branco sombra botao-carregar" th:href="@{/em-breve}">
-                <svg th:replace="~{fragments/icone :: icone('plus')}"></svg> Carregar mais pets
-            </a>
-        </div>
+        <p class="vazio" th:if="${#lists.isEmpty(pets)}">Nenhum pet disponível com esses filtros.</p>
     </section>
 
     <section class="container chamadas">
         <div class="como" id="como-funciona">
             <h2>Como funciona por aqui</h2>
-            <p>Um espaço para divulgar cães e gatos e facilitar o contato com quem cuida deles.</p>
+            <p>Um espaço para divulgar cães e gatos e receber pedidos de adoção.</p>
             <ol class="passos">
                 <li>
                     <span class="cor-azul"><svg th:replace="~{fragments/icone :: icone('search')}"></svg></span>
@@ -152,14 +140,14 @@
                     <p>Filtre por espécie, porte e idade</p>
                 </li>
                 <li>
-                    <span class="cor-rosa"><svg th:replace="~{fragments/icone :: icone('chat')}"></svg></span>
-                    <h3>2. Converse</h3>
-                    <p>Fale com quem cadastrou o pet</p>
+                    <span class="cor-rosa"><svg th:replace="~{fragments/icone :: icone('heart')}"></svg></span>
+                    <h3>2. Peça</h3>
+                    <p>Converse com o responsável e clique em “Quero adotar”</p>
                 </li>
                 <li>
                     <span class="cor-verde"><svg th:replace="~{fragments/icone :: icone('home')}"></svg></span>
                     <h3>3. Adote</h3>
-                    <p>Combine a visita e a adoção</p>
+                    <p>O pedido é analisado e aprovado</p>
                 </li>
             </ol>
             <div class="como-rodape">
@@ -175,7 +163,7 @@
             <a class="botao botao-escuro" th:href="@{/pet}">
                 <svg th:replace="~{fragments/icone :: icone('camera')}"></svg> Cadastrar pet para adoção
             </a>
-            <a class="link" href="#como-funciona">Ver como funciona o cadastro</a>
+            <a class="link" th:href="@{/duvidas}">Ver dúvidas sobre o cadastro</a>
         </aside>
     </section>
 </main>

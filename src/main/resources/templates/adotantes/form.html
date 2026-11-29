@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AuDote • Adotante</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="container pagina">
+    <div th:replace="~{fragments/mensagem :: mensagem}"></div>
+    <h1 th:text="${adotante.id == 0} ? 'Cadastrar adotante' : 'Editar adotante'">Adotante</h1>
+
+    <form class="formulario" th:object="${adotante}" method="post"
+          th:action="${adotante.id == 0} ? @{/adotante} : @{/adotante/{id}/editar(id=${adotante.id})}">
+        <label class="campo campo-inteiro">Nome completo *
+            <input type="text" th:field="*{nome}" maxlength="80" required>
+        </label>
+        <label class="campo">CPF *
+            <input type="text" th:field="*{cpf}" maxlength="14" inputmode="numeric" placeholder="000.000.000-00" required>
+        </label>
+        <label class="campo">Telefone *
+            <input type="tel" th:field="*{telefone}" maxlength="20" placeholder="(13) 90000-0000" required>
+        </label>
+        <label class="campo campo-inteiro">E-mail *
+            <input type="email" th:field="*{email}" maxlength="100" required>
+        </label>
+        <div class="formulario-acoes">
+            <a class="botao botao-branco" th:href="@{/adotantes}">Cancelar</a>
+            <button type="submit" class="botao botao-laranja sombra">Salvar</button>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AuDote • Detalhes do pet</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="container pagina">
+    <div th:replace="~{fragments/mensagem :: mensagem}"></div>
+    <article class="detalhe">
+        <img th:src="@{${pet.foto}}" th:alt="'Foto de ' + ${pet.nome}">
+        <div>
+            <h1 th:text="${pet.nome}">Nome</h1>
+            <p th:text="${pet.descricao}">Descrição</p>
+            <dl>
+                <dt>Espécie</dt><dd th:text="${pet.especie == 'CAO'} ? 'Cão' : 'Gato'">Cão</dd>
+                <dt>Idade</dt><dd th:text="${pet.idade}">1 ano</dd>
+                <dt>Porte</dt><dd th:text="${pet.porte}">Médio</dd>
+                <dt>Temperamento</dt><dd th:text="${#strings.isEmpty(pet.temperamento)} ? 'Não informado' : ${pet.temperamento}">Dócil</dd>
+                <dt>Local</dt><dd th:text="${pet.local}">Santos - SP</dd>
+                <dt>Situação</dt><dd th:text="${pet.disponivel} ? 'Disponível' : 'Indisponível'">Disponível</dd>
+            </dl>
+
+            <div class="acoes-linha">
+                <a class="botao botao-laranja sombra" th:if="${pet.disponivel}"
+                   th:href="@{/adotar/{id}(id=${pet.id})}">Quero adotar</a>
+                <a class="botao botao-verde" th:href="@{/pet/{id}/contato(id=${pet.id})}">Conversar</a>
+                <a class="botao botao-branco" th:href="${logado == null} ? @{/} : @{/pets}">Voltar</a>
+                <a class="botao botao-branco" th:if="${logado != null}" th:href="@{/pet/{id}/editar(id=${pet.id})}">Editar</a>
+                <details class="confirmar" th:if="${logado != null}">
+                    <summary class="botao botao-branco">Excluir</summary>
+                    <form th:action="@{/pet/{id}/excluir(id=${pet.id})}" method="post">
+                        <p>Os pedidos de adoção deste pet também serão excluídos.</p>
+                        <button type="submit" class="botao botao-escuro">Confirmar exclusão</button>
+                    </form>
+                </details>
+            </div>
+        </div>
+    </article>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

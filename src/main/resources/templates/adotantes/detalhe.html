@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AuDote • Dados do adotante</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="container pagina">
+    <div th:replace="~{fragments/mensagem :: mensagem}"></div>
+    <h1 th:text="${adotante.nome}">Nome</h1>
+    <div class="bloco">
+        <dl>
+            <dt>CPF</dt><dd th:text="${adotante.cpf}">00000000000</dd>
+            <dt>Telefone</dt><dd th:text="${adotante.telefone}">telefone</dd>
+            <dt>E-mail</dt><dd th:text="${adotante.email}">email</dd>
+        </dl>
+        <div class="acoes-linha">
+            <a class="botao botao-branco" th:href="@{/adotantes}">Voltar</a>
+            <a class="botao botao-branco" th:href="@{/adotante/{id}/editar(id=${adotante.id})}">Editar</a>
+            <details class="confirmar">
+                <summary class="botao botao-branco">Excluir</summary>
+                <form th:action="@{/adotante/{id}/excluir(id=${adotante.id})}" method="post">
+                    <p>Os pedidos deste adotante também serão excluídos.</p>
+                    <button type="submit" class="botao botao-escuro">Confirmar exclusão</button>
+                </form>
+            </details>
+        </div>
+    </div>
+
+    <h2 class="subtitulo">Pedidos de adoção</h2>
+    <ul class="lista">
+        <li th:each="a : ${adocoes}">
+            <div class="lista-dados">
+                <strong th:text="${a.nomePet}">Pet</strong>
+                <span th:text="${#temporals.format(a.data, 'dd/MM/yyyy')}">01/01/2026</span>
+                <span class="selo" th:text="${a.status}">PENDENTE</span>
+            </div>
+        </li>
+    </ul>
+    <p class="vazio" th:if="${#lists.isEmpty(adocoes)}">Nenhum pedido.</p>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

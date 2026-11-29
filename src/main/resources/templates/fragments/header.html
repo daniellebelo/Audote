@@ -33,9 +33,29 @@
                 </details>
                 <a th:href="@{/} + '#como-funciona'">Como funciona</a>
                 <a th:href="@{/duvidas}">Dúvidas frequentes</a>
+                <details class="dropdown" th:if="${logado != null}">
+                    <summary>Gerenciar <svg th:replace="~{fragments/icone :: icone('chevron')}"></svg></summary>
+                    <ul>
+                        <li><a th:href="@{/pets}">Pets</a></li>
+                        <li><a th:href="@{/adotantes}">Adotantes</a></li>
+                        <li><a th:href="@{/adocoes}">Adoções</a></li>
+                    </ul>
+                </details>
             </nav>
             <div class="acoes">
-                <a class="botao botao-branco" th:href="@{/em-breve}">Entrar</a>
+                <a class="botao botao-branco" th:if="${logado == null}" th:href="@{/login}">Entrar</a>
+                <details class="dropdown conta" th:if="${logado != null}">
+                    <summary class="botao botao-branco">
+                        <span th:text="'Olá, ' + ${#strings.abbreviate(#strings.arraySplit(logado.nome.trim(), ' ')[0], 10)}">Olá</span>
+                        <svg th:replace="~{fragments/icone :: icone('chevron')}"></svg>
+                    </summary>
+                    <ul>
+                        <li><a th:href="@{/favoritos}">Meus favoritos</a></li>
+                        <li>
+                            <form th:action="@{/sair}" method="post"><button type="submit">Sair</button></form>
+                        </li>
+                    </ul>
+                </details>
                 <a class="botao botao-laranja sombra" th:href="@{/pet}">
                     <svg th:replace="~{fragments/icone :: icone('plus')}"></svg> Cadastrar pet
                 </a>

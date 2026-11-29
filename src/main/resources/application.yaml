@@ -2,6 +2,11 @@ server:
   port: 8080
   tomcat:
     max-swallow-size: 20MB
+  servlet:
+    session:
+      tracking-modes: cookie
+      cookie:
+        same-site: lax
 
 spring:
   application:
@@ -24,4 +29,5 @@ spring:
   sql:
     init:
       mode: always
+      encoding: UTF-8
       schema-locations: classpath:schema.sql

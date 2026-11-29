@@ -23,18 +23,7 @@
             <h2>Ajuda</h2>
             <a th:href="@{/pet}">Cadastrar pet</a>
             <a th:href="@{/duvidas}">Dúvidas frequentes</a>
-            <a th:href="@{/em-breve}">Fale conosco</a>
         </nav>
-
-        <!-- TODO back-end: criar a rota de assinatura e trocar o th:action -->
-        <form class="novidades" th:action="@{/em-breve}" method="post">
-            <h2>Novidades por e-mail</h2>
-            <p>Novos cães e gatos cadastrados na sua região.</p>
-            <div>
-                <input type="email" name="email" placeholder="seu@email.com" aria-label="Seu e-mail" required>
-                <button type="submit" aria-label="Assinar"><svg th:replace="~{fragments/icone :: icone('arrow')}"></svg></button>
-            </div>
-        </form>
     </div>
     <p class="copyright">© <span th:text="${#dates.year(#dates.createNow())}">2026</span> AuDote • Cães e gatos</p>
 </footer>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AuDote • Contato</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="container pagina">
+    <h1>Falar sobre <span th:text="${pet.nome}">o pet</span></h1>
+    <p>Combine a conversa direto com quem cadastrou o pet.</p>
+
+    <div class="bloco" th:if="${!#strings.isEmpty(pet.contatoEmail)}">
+        <dl>
+            <dt>E-mail</dt><dd th:text="${pet.contatoEmail}">email</dd>
+            <dt>WhatsApp / telefone</dt><dd th:text="${pet.contatoTelefone}">telefone</dd>
+        </dl>
+        <div class="acoes-linha">
+            <a class="botao botao-verde" th:href="${pet.linkWhatsapp}" target="_blank" rel="noopener">Abrir WhatsApp</a>
+            <a class="botao botao-laranja" th:href="'mailto:' + ${pet.contatoEmail}">Enviar e-mail</a>
+            <a class="botao botao-branco" th:href="@{/pet/{id}(id=${pet.id})}">Voltar</a>
+        </div>
+    </div>
+
+    <div class="bloco" th:if="${#strings.isEmpty(pet.contatoEmail)}">
+        <p>Este pet ainda não tem contato cadastrado.</p>
+        <div class="centro"><a class="botao botao-branco" th:href="@{/pet/{id}/editar(id=${pet.id})}">Adicionar contato</a></div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

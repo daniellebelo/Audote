@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AuDote • Criar conta</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="container pagina">
+    <h1>Criar conta</h1>
+    <p>Campos com * são obrigatórios.</p>
+
+    <form class="formulario" th:action="@{/cadastro}" method="post" th:object="${usuario}">
+        <p class="erro campo-inteiro" role="alert" th:if="${erro != null}" th:text="${erro}">Erro</p>
+        <label class="campo campo-inteiro">Nome *
+            <input type="text" th:field="*{nome}" maxlength="80" autocomplete="name" required>
+        </label>
+        <label class="campo">E-mail *
+            <input type="email" th:field="*{email}" maxlength="100" autocomplete="email" required>
+        </label>
+        <label class="campo">WhatsApp ou telefone *
+            <input type="tel" th:field="*{telefone}" maxlength="20" placeholder="(13) 90000-0000" required>
+        </label>
+        <label class="campo">Senha * (mínimo 6 caracteres)
+            <input type="password" name="novaSenha" minlength="6" maxlength="72" autocomplete="new-password" required>
+        </label>
+        <label class="campo">Repita a senha *
+            <input type="password" name="confirmacao" minlength="6" maxlength="72" autocomplete="new-password" required>
+        </label>
+        <div class="formulario-acoes">
+            <a class="botao botao-branco" th:href="@{/login}">Já tenho conta</a>
+            <button type="submit" class="botao botao-laranja sombra">Criar conta</button>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>AuDote • Em breve</title>
+    <title>AuDote • Página não encontrada</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 
 <header th:replace="~{fragments/header :: header}"></header>
 
-<main class="container em-breve">
-    <h1>Em breve!</h1>
-    <p>Essa função ainda será ligada ao back-end.</p>
+<main class="container aviso-pagina">
+    <h1 th:text="${status == 404} ? 'Página não encontrada' : 'Algo deu errado'">Algo deu errado</h1>
+    <p>Volte para a página inicial e tente novamente.</p>
     <a class="botao botao-laranja sombra" th:href="@{/}">Voltar para a página inicial</a>
 </main>
 

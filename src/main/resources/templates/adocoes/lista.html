@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AuDote • Adoções</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="container pagina">
+    <div th:replace="~{fragments/mensagem :: mensagem}"></div>
+    <div class="titulo">
+        <h1>Pedidos de adoção</h1>
+        <a class="botao botao-laranja sombra" th:href="@{/} + '#pets'">Ver pets disponíveis</a>
+    </div>
+
+    <ul class="lista">
+        <li th:each="a : ${adocoes}">
+            <div class="lista-dados">
+                <strong><a th:href="@{/pet/{id}(id=${a.idPet})}" th:text="${a.nomePet}">Pet</a></strong>
+                <span><a th:href="@{/adotante/{id}(id=${a.idAdotante})}" th:text="${a.nomeAdotante}">Adotante</a></span>
+                <span th:text="${#temporals.format(a.data, 'dd/MM/yyyy')}">01/01/2026</span>
+            </div>
+            <div class="lista-acoes">
+                <form class="status" th:action="@{/adocao/{id}/status(id=${a.id})}" method="post">
+                    <select name="status" aria-label="Status do pedido">
+                        <option th:each="s : ${statusList}" th:value="${s}" th:text="${s}"
+                                th:selected="${s == a.status}">PENDENTE</option>
+                    </select>
+                    <button type="submit" class="botao botao-verde">Salvar</button>
+                </form>
+                <details class="confirmar">
+                    <summary class="botao botao-branco">Excluir</summary>
+                    <form th:action="@{/adocao/{id}/excluir(id=${a.id})}" method="post">
+                        <button type="submit" class="botao botao-escuro">Confirmar exclusão</button>
+                    </form>
+                </details>
+            </div>
+        </li>
+    </ul>
+    <p class="vazio" th:if="${#lists.isEmpty(adocoes)}">Nenhum pedido de adoção.</p>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

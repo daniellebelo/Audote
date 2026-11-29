@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>AuDote • Cadastrar pet</title>
+    <title>AuDote • Ficha do pet</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
@@ -11,13 +11,15 @@
 <header th:replace="~{fragments/header :: header}"></header>
 
 <main class="container pagina">
-    <h1>Cadastrar pet para adoção</h1>
+    <h1 th:text="${pet.id == 0} ? 'Cadastrar pet para adoção' : 'Editar pet'">Cadastrar pet para adoção</h1>
     <p>Preencha as informações para quem está buscando adotar. Campos com * são obrigatórios.</p>
 
-    <form class="formulario" th:action="@{/pet}" method="post" th:object="${pet}"
+    <form class="formulario" th:action="${pet.id == 0} ? @{/pet} : @{/pet/{id}/editar(id=${pet.id})}" method="post" th:object="${pet}"
           enctype="multipart/form-data">
         <!-- Faz a tecla Enter cadastrar, em vez de acionar "Carregar cidades" -->
         <button type="submit" class="oculto" tabindex="-1" aria-hidden="true"></button>
+
+        <input type="hidden" th:field="*{id}">
 
         <p class="erro campo-inteiro" role="alert" th:if="${erro != null}" th:text="${erro}">Erro</p>
 
@@ -47,6 +49,9 @@
         <label class="campo">Porte *
             <select th:field="*{porte}" required>
                 <option value="">Selecione</option>
+                <!-- mantém o valor já gravado quando ele não é uma das três opções -->
+                <option th:if="${!#strings.isEmpty(pet.porte) and pet.porte != 'Pequeno' and pet.porte != 'Médio' and pet.porte != 'Grande'}"
+                        th:value="${pet.porte}" th:text="${pet.porte}">Atual</option>
                 <option value="Pequeno">Pequeno</option>
                 <option value="Médio">Médio</option>
                 <option value="Grande">Grande</option>
@@ -71,12 +76,20 @@
             <button type="submit" class="botao botao-branco" formnovalidate
                     th:formaction="@{/pet/cidades} + '#localizacao'">Carregar cidades</button>
         </div>
+        <label class="campo">E-mail para contato *
+            <input type="email" th:field="*{contatoEmail}" maxlength="100" required>
+        </label>
+        <label class="campo">WhatsApp ou telefone *
+            <input type="tel" th:field="*{contatoTelefone}" maxlength="20" placeholder="(13) 90000-0000" required>
+        </label>
         <label class="campo campo-inteiro">Foto (JPG ou PNG, até 5 MB)
             <input type="file" name="arquivo" accept="image/jpeg,image/png">
+            <small th:if="${pet.id != 0}">Deixe em branco para manter a foto atual.</small>
         </label>
         <div class="formulario-acoes">
             <a class="botao botao-branco" th:href="@{/}">Cancelar</a>
-            <button type="submit" class="botao botao-laranja sombra">Cadastrar pet</button>
+            <button type="submit" class="botao botao-laranja sombra"
+                    th:text="${pet.id == 0} ? 'Cadastrar pet' : 'Salvar alterações'">Cadastrar pet</button>
         </div>
     </form>
 </main>

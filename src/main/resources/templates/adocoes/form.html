@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AuDote • Pedido de adoção</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="container pagina">
+    <div th:replace="~{fragments/mensagem :: mensagem}"></div>
+    <h1>Quero adotar <span th:text="${pet.nome}">o pet</span></h1>
+    <p>Informe seus dados. Se o CPF já estiver cadastrado, usaremos o cadastro existente.</p>
+
+    <p class="erro" th:if="${!pet.disponivel and erro == null}">Este pet já tem um pedido pendente ou aprovado.</p>
+
+    <form class="formulario" th:object="${adotante}" method="post"
+          th:action="@{/adotar/{id}(id=${pet.id})}">
+        <label class="campo campo-inteiro">Nome completo *
+            <input type="text" th:field="*{nome}" maxlength="80" required>
+        </label>
+        <label class="campo">CPF *
+            <input type="text" th:field="*{cpf}" maxlength="14" inputmode="numeric" placeholder="000.000.000-00" required>
+        </label>
+        <label class="campo">Telefone *
+            <input type="tel" th:field="*{telefone}" maxlength="20" placeholder="(13) 90000-0000" required>
+        </label>
+        <label class="campo campo-inteiro">E-mail *
+            <input type="email" th:field="*{email}" maxlength="100" required>
+        </label>
+        <div class="formulario-acoes">
+            <a class="botao botao-branco" th:href="@{/pet/{id}(id=${pet.id})}">Cancelar</a>
+            <button type="submit" class="botao botao-laranja sombra" th:disabled="${!pet.disponivel}">Enviar pedido</button>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

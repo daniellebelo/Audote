@@ -8,7 +8,7 @@ import java.util.Map;
 /**
  * Estados e cidades das listas do cadastro. São todos os estados, com apenas
  * algumas cidades de cada um. Para incluir cidades, acrescente-as na linha do
- * estado, separadas por ponto e vírgula. O back-end pode trocar por uma tabela.
+ * estado, separadas por ponto e vírgula.
  */
 public final class Localidades {
 

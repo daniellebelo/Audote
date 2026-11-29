@@ -1,26 +1,32 @@
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <body>
-<article th:fragment="card(pet)" class="card" th:attr="data-especie=${pet.especie}">
+<article th:fragment="card(pet)" class="card" th:id="'pet-' + ${pet.id}" th:attr="data-especie=${pet.especie}">
     <div class="card-foto">
-        <img th:src="@{${pet.foto}}" th:alt="'Foto de ' + ${pet.nome}" width="1095" height="822" loading="lazy">
+        <a class="card-link" th:href="@{/pet/{id}(id=${pet.id})}">
+            <img th:src="@{${pet.foto}}" th:alt="'Ver detalhes de ' + ${pet.nome}" width="1095" height="822" loading="lazy">
+        </a>
         <span class="selo selo-topo" th:if="${!#strings.isEmpty(pet.selo)}"
               th:classappend="'cor-' + ${pet.seloCor}" th:text="${pet.selo}">Filhote</span>
         <span class="selo selo-novo" th:if="${pet.novo}">Novo</span>
-        <label class="favorito">
-            <input type="checkbox" th:checked="${pet.favorito}" th:attr="aria-label='Favoritar ' + ${pet.nome}">
-            <svg th:replace="~{fragments/icone :: icone('heart')}"></svg>
-        </label>
-        <span class="selo selo-distancia" th:if="${!#strings.isEmpty(pet.distancia)}">
-            <svg th:replace="~{fragments/icone :: icone('pin')}"></svg>
-            <span th:text="${pet.distancia}">2,1 km</span>
-        </span>
+        <form th:action="@{/pet/{id}/favorito(id=${pet.id})}" method="post">
+            <input type="hidden" name="origem" th:value="${origem}">
+            <input type="hidden" name="especie" th:value="${especie}">
+            <input type="hidden" name="cidade" th:value="${cidade}">
+            <input type="hidden" name="porte" th:value="${porte}">
+            <input type="hidden" name="idade" th:value="${idade}">
+            <input type="hidden" name="ordem" th:value="${ordem}">
+            <button type="submit" class="favorito" th:classappend="${pet.favorito} ? 'ativo'"
+                    th:attr="aria-label=(${pet.favorito} ? 'Desfavoritar ' : 'Favoritar ') + ${pet.nome}, aria-pressed=${pet.favorito}">
+                <svg th:replace="~{fragments/icone :: icone('heart')}"></svg>
+            </button>
+        </form>
     </div>
 
     <div class="card-corpo">
         <div class="card-titulo">
             <div>
-                <h3 th:text="${pet.nome}">Caramelo</h3>
+                <h3><a th:href="@{/pet/{id}(id=${pet.id})}" th:text="${pet.nome}">Caramelo</a></h3>
                 <p th:text="${pet.descricao}">Cão • Vira-lata caramelo</p>
             </div>
             <span class="selo cor-verde" th:if="${!#strings.isEmpty(pet.temperamento)}">
@@ -40,9 +46,12 @@
         </p>
 
         <div class="card-acoes">
-            <!-- TODO back-end: apontar para as rotas de adoção e de conversa -->
-            <a class="botao botao-laranja" th:href="@{/em-breve}">Quero adotar</a>
-            <a class="botao botao-conversa" th:href="@{/em-breve}" th:attr="aria-label='Conversar sobre ' + ${pet.nome}">
+            <a class="botao botao-laranja" th:if="${pet.disponivel}"
+               th:href="@{/adotar/{id}(id=${pet.id})}">Quero adotar</a>
+            <a class="botao botao-branco indisponivel" th:unless="${pet.disponivel}"
+               th:href="@{/pet/{id}(id=${pet.id})}">Indisponível</a>
+            <a class="botao botao-conversa" th:href="@{/pet/{id}/contato(id=${pet.id})}"
+               th:attr="aria-label='Falar sobre ' + ${pet.nome}, title='Conversar'">
                 <svg th:replace="~{fragments/icone :: icone('chat')}"></svg>
             </a>
         </div>
