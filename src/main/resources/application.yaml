@@ -31,3 +31,7 @@ spring:
       mode: always
       encoding: UTF-8
       schema-locations: classpath:schema.sql
+
+admin:
+  email: admin@audote.com
+  senha: ${ADMIN_SENHA:}

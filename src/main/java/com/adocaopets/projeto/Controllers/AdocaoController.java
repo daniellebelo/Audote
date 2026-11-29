@@ -53,7 +53,7 @@ public class AdocaoController {
         try {
             adocaoService.solicitarAdocao(idPet, adotante);
             redirect.addFlashAttribute("mensagem", "Pedido de adoção enviado! Ele está pendente de análise.");
-            return "redirect:/adocoes";
+            return "redirect:/pet/" + idPet;
         } catch (IllegalArgumentException e) {
             model.addAttribute("erro", e.getMessage());
             model.addAttribute("pet", buscarPet(idPet));

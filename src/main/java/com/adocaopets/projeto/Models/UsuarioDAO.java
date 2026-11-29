@@ -26,6 +26,10 @@ public class UsuarioDAO {
                 u.getNome(), u.getEmail(), u.getTelefone(), u.getSenha());
     }
 
+    public void tornarAdmin(int id, String senha) {
+        jdbc.update("UPDATE usuario SET admin = TRUE, senha = ? WHERE id = ?", senha, id);
+    }
+
     public Usuario obterUsuario(int id) {
         return jdbc.query("SELECT * FROM usuario WHERE id = ?",
                 new BeanPropertyRowMapper<>(Usuario.class), id).stream().findFirst().orElse(null);

@@ -6,7 +6,7 @@ import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-/** Libera as fotos da pasta "uploads" e liga a verificação de login. */
+/** Mostra as fotos recém-enviadas e liga a verificação de login. */
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
 
@@ -21,6 +21,8 @@ public class WebConfig implements WebMvcConfigurer {
         if (!pasta.endsWith("/")) {
             pasta += "/";
         }
-        registry.addResourceHandler("/uploads/**").addResourceLocations(pasta);
+        // Lê da pasta do código para a foto nova aparecer sem reiniciar o site
+        registry.addResourceHandler("/img/pets/**")
+                .addResourceLocations(pasta, "classpath:/static/img/pets/");
     }
 }

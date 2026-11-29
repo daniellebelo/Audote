@@ -34,7 +34,7 @@ public class ContaController {
             model.addAttribute("email", email);
             return "conta/login";
         }
-        return abrirSessao(usuario.getId(), request);
+        return abrirSessao(usuario.getId(), usuario.isAdmin(), request);
     }
 
     @GetMapping("/cadastro")
@@ -50,7 +50,7 @@ public class ContaController {
                              HttpServletRequest request, Model model) {
         try {
             int id = usuarioService.cadastrar(usuario, senha, confirmacao);
-            return abrirSessao(id, request);
+            return abrirSessao(id, false, request);
         } catch (IllegalArgumentException e) {
             model.addAttribute("erro", e.getMessage());
             return "conta/cadastro";
@@ -63,10 +63,11 @@ public class ContaController {
         return "redirect:/";
     }
 
-    private String abrirSessao(int idUsuario, HttpServletRequest request) {
+    private String abrirSessao(int idUsuario, boolean admin, HttpServletRequest request) {
         HttpSession session = request.getSession();
         request.changeSessionId(); // troca o identificador da sessão ao entrar
         session.setAttribute("usuarioId", idUsuario);
+        session.setAttribute("admin", admin);
         String destino = (String) session.getAttribute("destino");
         session.removeAttribute("destino");
         return "redirect:" + (destino == null ? "/" : destino);

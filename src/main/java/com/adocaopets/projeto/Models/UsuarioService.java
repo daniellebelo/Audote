@@ -29,6 +29,23 @@ public class UsuarioService {
         return udao.inserirUsuario(u);
     }
 
+    /** Cria o administrador ou, se a conta já existir, atualiza a senha dela. */
+    public void garantirAdmin(String email, String senha) {
+        Usuario u = udao.obterPorEmail(padronizar(email));
+        int id;
+        if (u != null) {
+            id = u.getId();
+        } else {
+            Usuario novo = new Usuario();
+            novo.setNome("Administrador");
+            novo.setEmail(padronizar(email));
+            novo.setTelefone("");
+            novo.setSenha(Senha.gerar(senha));
+            id = udao.inserirUsuario(novo);
+        }
+        udao.tornarAdmin(id, Senha.gerar(senha));
+    }
+
     /** Devolve null quando o e-mail ou a senha estão errados. */
     public Usuario autenticar(String email, String senha) {
         Usuario u = udao.obterPorEmail(padronizar(email));

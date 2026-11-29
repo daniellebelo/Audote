@@ -28,7 +28,8 @@
 
     <div class="bloco" th:if="${#strings.isEmpty(pet.contatoEmail)}">
         <p>Este pet ainda não tem contato cadastrado.</p>
-        <div class="centro"><a class="botao botao-branco" th:href="@{/pet/{id}/editar(id=${pet.id})}">Adicionar contato</a></div>
+        <div class="centro" th:if="${logado != null and logado.admin}"><a class="botao botao-branco" th:href="@{/pet/{id}/editar(id=${pet.id})}">Adicionar contato</a></div>
+        <div class="centro"><a class="botao botao-branco" th:href="@{/pet/{id}(id=${pet.id})}">Voltar</a></div>
     </div>
 </main>
 

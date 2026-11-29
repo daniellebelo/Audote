@@ -10,10 +10,17 @@ Site de adoção de pets em Java: Maven, Spring Web, Thymeleaf, Spring Data JDBC
 
 ```powershell
 $env:DB_SENHA='senha_do_seu_postgres'
+$env:ADMIN_SENHA='senha_do_administrador'
 .\mvnw.cmd clean spring-boot:run
 ```
 
 4. Abra http://localhost:8080. As tabelas e os pets de exemplo são criados na inicialização.
+
+## Administrador
+
+Entre com `admin@audote.com` e a senha definida em `ADMIN_SENHA` (6 caracteres ou mais). Só o administrador vê o menu **Gerenciar** e pode editar ou excluir. Depois que a conta é criada, a variável só é necessária para trocar a senha.
+
+As fotos enviadas ficam em `src/main/resources/static/img/pets`.
 
 ## Funções
 

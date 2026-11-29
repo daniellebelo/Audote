@@ -8,17 +8,17 @@ import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-/** Grava a foto enviada na pasta "uploads" e devolve o endereço dela. */
+/** Grava a foto enviada em static/img/pets e devolve o endereço dela. */
 @Service
 public class FotoService {
 
-    public static final Path PASTA = Path.of("uploads");
+    public static final Path PASTA = Path.of("src", "main", "resources", "static", "img", "pets");
 
     private static final byte[] JPG = {(byte) 0xFF, (byte) 0xD8, (byte) 0xFF};
     private static final byte[] PNG = {(byte) 0x89, 'P', 'N', 'G'};
 
     /**
-     * @return o caminho da foto, como "/uploads/abc.jpg"
+     * @return o caminho da foto, como "/img/pets/abc.jpg"
      * @throws IllegalArgumentException se o arquivo não for JPG nem PNG
      */
     public String salvar(MultipartFile arquivo) throws IOException {
@@ -37,7 +37,7 @@ public class FotoService {
         String nome = UUID.randomUUID() + extensao;
         Files.createDirectories(PASTA);
         Files.write(PASTA.resolve(nome), conteudo);
-        return "/uploads/" + nome;
+        return "/img/pets/" + nome;
     }
 
     private boolean comecaCom(byte[] conteudo, byte[] inicio) {

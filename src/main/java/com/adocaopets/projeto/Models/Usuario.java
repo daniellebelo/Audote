@@ -7,6 +7,7 @@ public class Usuario {
     private String email;
     private String telefone;
     private String senha;
+    private boolean admin;
 
     public int getId() {
         return id;
@@ -46,5 +47,13 @@ public class Usuario {
 
     public void setSenha(String senha) {
         this.senha = senha;
+    }
+
+    public boolean isAdmin() {
+        return admin;
+    }
+
+    public void setAdmin(boolean admin) {
+        this.admin = admin;
     }
 }

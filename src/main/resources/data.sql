@@ -12,4 +12,8 @@ WHERE NOT EXISTS (SELECT 1 FROM pet);
 
 -- Contato fictício dos pets de exemplo
 UPDATE pet SET contato_email = 'contato@exemplo.com', contato_telefone = '(13) 90000-0000'
-WHERE contato_email IS NULL AND foto LIKE '/img/pets/%';
+WHERE contato_email IS NULL AND foto IN ('/img/pets/caramelo.jpg', '/img/pets/luna.jpg',
+    '/img/pets/thor.jpg', '/img/pets/mia-tom.jpg', '/img/pets/pacoca.jpg', '/img/pets/simba.jpg');
+
+-- Fotos enviadas em versões anteriores mudaram de pasta
+UPDATE pet SET foto = REPLACE(foto, '/uploads/', '/img/pets/') WHERE foto LIKE '/uploads/%';

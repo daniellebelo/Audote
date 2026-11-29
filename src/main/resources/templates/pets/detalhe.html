@@ -30,9 +30,9 @@
                 <a class="botao botao-laranja sombra" th:if="${pet.disponivel}"
                    th:href="@{/adotar/{id}(id=${pet.id})}">Quero adotar</a>
                 <a class="botao botao-verde" th:href="@{/pet/{id}/contato(id=${pet.id})}">Conversar</a>
-                <a class="botao botao-branco" th:href="${logado == null} ? @{/} : @{/pets}">Voltar</a>
-                <a class="botao botao-branco" th:if="${logado != null}" th:href="@{/pet/{id}/editar(id=${pet.id})}">Editar</a>
-                <details class="confirmar" th:if="${logado != null}">
+                <a class="botao botao-branco" th:href="${logado != null and logado.admin} ? @{/pets} : @{/}">Voltar</a>
+                <a class="botao botao-branco" th:if="${logado != null and logado.admin}" th:href="@{/pet/{id}/editar(id=${pet.id})}">Editar</a>
+                <details class="confirmar" th:if="${logado != null and logado.admin}">
                     <summary class="botao botao-branco">Excluir</summary>
                     <form th:action="@{/pet/{id}/excluir(id=${pet.id})}" method="post">
                         <p>Os pedidos de adoção deste pet também serão excluídos.</p>
