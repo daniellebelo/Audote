@@ -1,11 +1,24 @@
+server:
+  port: 8080
+  tomcat:
+    max-swallow-size: 20MB
+
 spring:
   application:
     name: projeto
 
+  thymeleaf:
+    cache: false
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
   datasource:
-    url: jdbc:postgresql://localhost:5432/adocoespet
+    url: jdbc:postgresql://localhost:5432/adocaopet
     username: postgres
-    password: root
+    password: ${DB_SENHA}
     driver-class-name: org.postgresql.Driver
 
   sql:

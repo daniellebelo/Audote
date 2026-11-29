@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AuDote • Dúvidas frequentes</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="container pagina">
+    <h1>Dúvidas frequentes</h1>
+    <p>Respostas rápidas sobre adoção e cadastro no AuDote.</p>
+
+    <div class="faq">
+        <details>
+            <summary>Como encontro um pet? <svg th:replace="~{fragments/icone :: icone('chevron')}"></svg></summary>
+            <p>Na página inicial, use os botões Todos, Cães e Gatos. Você também pode ordenar a lista por proximidade ou por nome.</p>
+        </details>
+        <details>
+            <summary>Como cadastro um pet para adoção? <svg th:replace="~{fragments/icone :: icone('chevron')}"></svg></summary>
+            <p>Clique em “Cadastrar pet”, preencha a ficha e confirme. O pet passa a aparecer na lista da página inicial.</p>
+        </details>
+        <details>
+            <summary>Preciso enviar uma foto? <svg th:replace="~{fragments/icone :: icone('chevron')}"></svg></summary>
+            <p>A foto é opcional, mas ajuda quem está procurando. São aceitos arquivos JPG ou PNG de até 5 MB.</p>
+        </details>
+        <details>
+            <summary>Como escolho a cidade de outro estado? <svg th:replace="~{fragments/icone :: icone('chevron')}"></svg></summary>
+            <p>Selecione o estado, clique em “Carregar cidades” e depois escolha a cidade. Faça isso antes de escolher a foto.</p>
+        </details>
+        <details>
+            <summary>O que devo avaliar antes de adotar? <svg th:replace="~{fragments/icone :: icone('chevron')}"></svg></summary>
+            <p>Conheça o perfil, a saúde e o comportamento do pet. Pense também no tempo, no espaço e nos gastos que você terá com ele.</p>
+        </details>
+        <details>
+            <summary>Já posso falar com quem cadastrou o pet? <svg th:replace="~{fragments/icone :: icone('chevron')}"></svg></summary>
+            <p>Ainda não. O contato e o pedido de adoção estarão disponíveis em breve.</p>
+        </details>
+    </div>
+
+    <div class="centro">
+        <a class="botao botao-laranja sombra" th:href="@{/} + '#pets'">Ver pets para adoção</a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Uso: <svg th:replace="~{fragments/icone :: icone('heart')}"></svg> -->
+<svg th:fragment="icone(nome)" class="icone" aria-hidden="true">
+    <use th:href="@{/img/icons.svg} + '#' + ${nome}"></use>
+</svg>
+</body>
+</html>
