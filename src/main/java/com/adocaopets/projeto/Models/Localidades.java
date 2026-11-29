@@ -1,14 +1,18 @@
 package com.adocaopets.projeto.Models;
 
-import java.util.Arrays;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.text.Collator;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 /**
- * Estados e cidades das listas do cadastro. São todos os estados, com apenas
- * algumas cidades de cada um. Para incluir cidades, acrescente-as na linha do
- * estado, separadas por ponto e vírgula.
+ * Estados e cidades das listas do site. Os municípios são lidos do arquivo
+ * cidades.csv, com uma linha "UF;Cidade" para cada um.
  */
 public final class Localidades {
 
@@ -16,43 +20,61 @@ public final class Localidades {
     private static final Map<String, List<String>> CIDADES = new LinkedHashMap<>();
 
     static {
-        estado("AC", "Acre", "Cruzeiro do Sul;Rio Branco");
-        estado("AL", "Alagoas", "Arapiraca;Maceió");
-        estado("AP", "Amapá", "Macapá;Santana");
-        estado("AM", "Amazonas", "Manaus;Parintins");
-        estado("BA", "Bahia", "Feira de Santana;Salvador;Vitória da Conquista");
-        estado("CE", "Ceará", "Caucaia;Fortaleza;Juazeiro do Norte");
-        estado("DF", "Distrito Federal", "Brasília");
-        estado("ES", "Espírito Santo", "Serra;Vila Velha;Vitória");
-        estado("GO", "Goiás", "Anápolis;Aparecida de Goiânia;Goiânia");
-        estado("MA", "Maranhão", "Imperatriz;São Luís");
-        estado("MT", "Mato Grosso", "Cuiabá;Rondonópolis;Várzea Grande");
-        estado("MS", "Mato Grosso do Sul", "Campo Grande;Dourados");
-        estado("MG", "Minas Gerais", "Belo Horizonte;Contagem;Juiz de Fora;Uberlândia");
-        estado("PA", "Pará", "Ananindeua;Belém;Santarém");
-        estado("PB", "Paraíba", "Campina Grande;João Pessoa");
-        estado("PR", "Paraná", "Curitiba;Londrina;Maringá");
-        estado("PE", "Pernambuco", "Caruaru;Jaboatão dos Guararapes;Recife");
-        estado("PI", "Piauí", "Parnaíba;Teresina");
-        estado("RJ", "Rio de Janeiro", "Duque de Caxias;Niterói;Rio de Janeiro;São Gonçalo");
-        estado("RN", "Rio Grande do Norte", "Mossoró;Natal");
-        estado("RS", "Rio Grande do Sul", "Caxias do Sul;Pelotas;Porto Alegre");
-        estado("RO", "Rondônia", "Ji-Paraná;Porto Velho");
-        estado("RR", "Roraima", "Boa Vista;Rorainópolis");
-        estado("SC", "Santa Catarina", "Blumenau;Florianópolis;Joinville");
-        estado("SP", "São Paulo", "Bertioga;Campinas;Cubatão;Guarujá;Guarulhos;Itanhaém;Mongaguá;"
-                + "Osasco;Peruíbe;Praia Grande;Ribeirão Preto;Santo André;Santos;São Bernardo do Campo;"
-                + "São José dos Campos;São Paulo;São Vicente;Sorocaba");
-        estado("SE", "Sergipe", "Aracaju;Lagarto");
-        estado("TO", "Tocantins", "Araguaína;Palmas");
+        ESTADOS.put("AC", "Acre");
+        ESTADOS.put("AL", "Alagoas");
+        ESTADOS.put("AP", "Amapá");
+        ESTADOS.put("AM", "Amazonas");
+        ESTADOS.put("BA", "Bahia");
+        ESTADOS.put("CE", "Ceará");
+        ESTADOS.put("DF", "Distrito Federal");
+        ESTADOS.put("ES", "Espírito Santo");
+        ESTADOS.put("GO", "Goiás");
+        ESTADOS.put("MA", "Maranhão");
+        ESTADOS.put("MT", "Mato Grosso");
+        ESTADOS.put("MS", "Mato Grosso do Sul");
+        ESTADOS.put("MG", "Minas Gerais");
+        ESTADOS.put("PA", "Pará");
+        ESTADOS.put("PB", "Paraíba");
+        ESTADOS.put("PR", "Paraná");
+        ESTADOS.put("PE", "Pernambuco");
+        ESTADOS.put("PI", "Piauí");
+        ESTADOS.put("RJ", "Rio de Janeiro");
+        ESTADOS.put("RN", "Rio Grande do Norte");
+        ESTADOS.put("RS", "Rio Grande do Sul");
+        ESTADOS.put("RO", "Rondônia");
+        ESTADOS.put("RR", "Roraima");
+        ESTADOS.put("SC", "Santa Catarina");
+        ESTADOS.put("SP", "São Paulo");
+        ESTADOS.put("SE", "Sergipe");
+        ESTADOS.put("TO", "Tocantins");
+
+        carregarCidades();
     }
 
     private Localidades() {
     }
 
-    private static void estado(String uf, String nome, String cidades) {
-        ESTADOS.put(uf, nome);
-        CIDADES.put(uf, Arrays.asList(cidades.split(";")));
+    private static void carregarCidades() {
+        for (String uf : ESTADOS.keySet()) {
+            CIDADES.put(uf, new ArrayList<>());
+        }
+        try (InputStream arquivo = Localidades.class.getResourceAsStream("/cidades.csv")) {
+            String texto = new String(arquivo.readAllBytes(), StandardCharsets.UTF_8);
+            texto.lines().forEach(linha -> {
+                String[] partes = linha.split(";");
+                CIDADES.get(partes[0]).add(partes[1]);
+            });
+        } catch (IOException e) {
+            throw new IllegalStateException("Não foi possível ler a lista de cidades.", e);
+        }
+        // Ordem alfabética do português (Águas antes de Bauru)
+        Collator ordem = Collator.getInstance(Locale.forLanguageTag("pt-BR"));
+        CIDADES.values().forEach(lista -> lista.sort(ordem));
+    }
+
+    /** Cidades agrupadas pela sigla: só as do estado informado ou, sem estado, todas. */
+    public static Map<String, List<String>> cidadesPorEstado(String uf) {
+        return CIDADES.containsKey(uf) ? Map.of(uf, CIDADES.get(uf)) : CIDADES;
     }
 
     /** Sigla e nome de cada estado. */

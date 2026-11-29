@@ -65,15 +65,10 @@ public class AdotanteService {
             throw new IllegalArgumentException("Informe o nome.");
         }
         String cpf = a.getCpf() == null ? "" : a.getCpf().replaceAll("[^0-9]", "");
-        if (cpf.length() != 11) {
-            throw new IllegalArgumentException("O CPF deve ter 11 números.");
+        if (!Cpf.valido(cpf)) {
+            throw new IllegalArgumentException("CPF inválido. Confira os números digitados.");
         }
         a.setCpf(cpf);
-        if (a.getTelefone() == null || a.getTelefone().isBlank()) {
-            throw new IllegalArgumentException("Informe o telefone.");
-        }
-        if (a.getEmail() == null || !a.getEmail().contains("@")) {
-            throw new IllegalArgumentException("Informe um e-mail válido.");
-        }
+        Contato.validar(a.getEmail(), a.getTelefone());
     }
 }

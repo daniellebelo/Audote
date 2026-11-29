@@ -34,7 +34,7 @@
                 <a th:href="@{/} + '#como-funciona'">Como funciona</a>
                 <a th:href="@{/duvidas}">Dúvidas frequentes</a>
                 <details class="dropdown" th:if="${logado != null and logado.admin}">
-                    <summary>Gerenciar <svg th:replace="~{fragments/icone :: icone('chevron')}"></svg></summary>
+                    <summary>Área do admin <svg th:replace="~{fragments/icone :: icone('chevron')}"></svg></summary>
                     <ul>
                         <li><a th:href="@{/pets}">Pets</a></li>
                         <li><a th:href="@{/adotantes}">Adotantes</a></li>

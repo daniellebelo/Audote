@@ -70,6 +70,10 @@ public class ContaController {
         session.setAttribute("admin", admin);
         String destino = (String) session.getAttribute("destino");
         session.removeAttribute("destino");
-        return "redirect:" + (destino == null ? "/" : destino);
+        if (destino == null) {
+            // O administrador cai direto nos pedidos de adoção
+            destino = admin ? "/adocoes" : "/";
+        }
+        return "redirect:" + destino;
     }
 }

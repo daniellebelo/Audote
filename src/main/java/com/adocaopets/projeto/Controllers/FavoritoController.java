@@ -36,6 +36,7 @@ public class FavoritoController {
                             @SessionAttribute(name = "usuarioId") Integer idUsuario,
                             @RequestParam(name = "origem", defaultValue = "") String origem,
                             @RequestParam(name = "especie", defaultValue = "TODOS") String especie,
+                            @RequestParam(name = "estado", defaultValue = "") String estado,
                             @RequestParam(name = "cidade", defaultValue = "") String cidade,
                             @RequestParam(name = "porte", defaultValue = "") String porte,
                             @RequestParam(name = "idade", defaultValue = "") String idade,
@@ -49,6 +50,7 @@ public class FavoritoController {
             return "redirect:/favoritos";
         }
         redirect.addAttribute("especie", especie);
+        redirect.addAttribute("estado", estado);
         redirect.addAttribute("cidade", cidade);
         redirect.addAttribute("porte", porte);
         redirect.addAttribute("idade", idade);

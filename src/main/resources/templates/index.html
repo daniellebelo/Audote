@@ -22,20 +22,9 @@
             <h1>Encontre seu <em>novo</em> melhor amigo!</h1>
             <p class="hero-sub">Cães e gatos com perfil completo: fotos, idade, porte e jeito de ser. Filtre e encontre quem combina com você.</p>
 
-            <form class="busca" th:action="@{/} + '#pets'" method="get">
-                <label class="busca-cidade">
-                    <svg th:replace="~{fragments/icone :: icone('pin')}"></svg>
-                    <select name="cidade" aria-label="Cidade">
-                        <option value="">Todas as cidades</option>
-                        <option th:each="c : ${cidades}" th:value="${c}" th:text="${c}"
-                                th:selected="${c == cidade}">Santos - SP</option>
-                    </select>
-                    <svg th:replace="~{fragments/icone :: icone('chevron')}"></svg>
-                </label>
-                <button class="botao botao-verde" type="submit">
-                    <svg th:replace="~{fragments/icone :: icone('search')}"></svg> Buscar
-                </button>
-            </form>
+            <a class="botao botao-verde sombra botao-hero" href="#pets">
+                <svg th:replace="~{fragments/icone :: icone('search')}"></svg> Ver pets para adoção
+            </a>
 
             <div class="populares">
                 <span>Popular:</span>
@@ -59,15 +48,15 @@
         <!-- Filtros -->
         <div class="filtros">
             <nav class="especies" aria-label="Espécie">
-                <a class="botao" data-especie="TODOS" th:href="@{/(especie='TODOS',cidade=${cidade},porte=${porte},idade=${idade},ordem=${ordem})} + '#pets'"
+                <a class="botao" data-especie="TODOS" th:href="@{/(especie='TODOS',estado=${estado},cidade=${cidade},porte=${porte},idade=${idade},ordem=${ordem})} + '#pets'"
                    th:attr="aria-current=${especie == 'TODOS' ? 'true' : null}">
                     <svg th:replace="~{fragments/icone :: icone('grid')}"></svg> Todos
                 </a>
-                <a class="botao" data-especie="CAO" th:href="@{/(especie='CAO',cidade=${cidade},porte=${porte},idade=${idade},ordem=${ordem})} + '#pets'"
+                <a class="botao" data-especie="CAO" th:href="@{/(especie='CAO',estado=${estado},cidade=${cidade},porte=${porte},idade=${idade},ordem=${ordem})} + '#pets'"
                    th:attr="aria-current=${especie == 'CAO' ? 'true' : null}">
                     <svg th:replace="~{fragments/icone :: icone('dog')}"></svg> Cães
                 </a>
-                <a class="botao" data-especie="GATO" th:href="@{/(especie='GATO',cidade=${cidade},porte=${porte},idade=${idade},ordem=${ordem})} + '#pets'"
+                <a class="botao" data-especie="GATO" th:href="@{/(especie='GATO',estado=${estado},cidade=${cidade},porte=${porte},idade=${idade},ordem=${ordem})} + '#pets'"
                    th:attr="aria-current=${especie == 'GATO' ? 'true' : null}">
                     <svg th:replace="~{fragments/icone :: icone('cat')}"></svg> Gatos
                 </a>
@@ -75,8 +64,26 @@
 
             <form class="refinar" th:action="@{/} + '#pets'" method="get">
                 <input type="hidden" name="especie" th:value="${especie}">
-                <input type="hidden" name="cidade" th:value="${cidade}">
                 <input type="hidden" name="ordem" th:value="${ordem}">
+                <label class="seletor">
+                    <svg th:replace="~{fragments/icone :: icone('pin')}"></svg>
+                    <select name="estado" aria-label="Estado">
+                        <option value="">Estado</option>
+                        <option th:each="uf : ${estados}" th:value="${uf.key}" th:text="${uf.value}"
+                                th:selected="${uf.key == estado}">São Paulo</option>
+                    </select>
+                    <svg th:replace="~{fragments/icone :: icone('chevron')}"></svg>
+                </label>
+                <label class="seletor">
+                    <svg th:replace="~{fragments/icone :: icone('building')}"></svg>
+                    <select name="cidade" aria-label="Cidade">
+                        <option value="" th:text="${estado == ''} ? 'Cidade' : 'Todas as cidades'">Cidade</option>
+                        <optgroup th:each="grupo : ${cidades}" th:label="${estados.get(grupo.key)}">
+                            <option th:each="c : ${grupo.value}" th:value="${grupo.key + '|' + c}" th:text="${c}" th:selected="${grupo.key == estado and c == cidade}">Santos</option>
+                        </optgroup>
+                    </select>
+                    <svg th:replace="~{fragments/icone :: icone('chevron')}"></svg>
+                </label>
                 <label class="seletor">
                     <svg th:replace="~{fragments/icone :: icone('ruler')}"></svg>
                     <select name="porte" aria-label="Porte">
@@ -106,6 +113,7 @@
             <h2>Cães e gatos para adoção</h2>
             <form class="ordenar" th:action="@{/} + '#pets'" method="get">
                 <input type="hidden" name="especie" th:value="${especie}">
+                <input type="hidden" name="estado" th:value="${estado}">
                 <input type="hidden" name="cidade" th:value="${cidade}">
                 <input type="hidden" name="porte" th:value="${porte}">
                 <input type="hidden" name="idade" th:value="${idade}">

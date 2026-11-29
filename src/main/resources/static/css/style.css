@@ -73,12 +73,7 @@ button,select,summary{cursor:pointer}
 .hero h1{margin-top:15px;font-size:clamp(29px,2.55vw,36px);line-height:1.02}
 .hero h1 em{display:inline-block;padding:0 9px;border:var(--borda);border-radius:18px;background:var(--branco);font-style:normal;transform:rotate(-1.5deg)}
 .hero-sub{max-width:430px;margin-top:20px;font-size:16px;font-weight:800;color:#6b4a24}
-.busca{display:flex;align-items:center;gap:8px;margin-top:25px;padding:12px 8px 12px 20px;border:var(--borda);border-radius:24px;background:var(--branco);box-shadow:4px 5px 0 var(--marrom)}
-.busca-cidade{display:flex;flex:1;align-items:center;gap:7px;min-width:0;min-height:48px;font-size:15px;font-weight:800}
-.busca-cidade select{flex:1;min-width:0;align-self:stretch}
-.busca-cidade .icone:first-child{color:var(--laranja);font-size:18px}
 select{appearance:none;border:0;background:transparent;font-weight:800}
-.busca .botao{min-height:48px;border-radius:16px;padding-inline:24px}
 .populares{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;font-size:12.5px}
 .populares>span{color:#8a5f14}
 .populares a{padding:3px 12px;border:1.5px solid #e0b34a;border-radius:999px;background:#ffe39c;font-weight:800}
@@ -92,9 +87,12 @@ select{appearance:none;border:0;background:transparent;font-weight:800}
 
 /* ===== Filtros ===== */
 #pets{scroll-margin-top:16px}
-.filtros{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:40px}
-.especies,.refinar{display:flex;flex-wrap:wrap;gap:9px}
-.refinar{position:relative;justify-content:flex-end}
+.filtros{display:grid;gap:14px;margin-top:40px}
+.especies{display:flex;flex-wrap:wrap;gap:9px}
+/* Quatro listas do mesmo tamanho e os dois botões na mesma linha */
+.refinar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto auto;align-items:stretch;gap:9px}
+.refinar .seletor{min-width:0}
+.refinar .seletor select{flex:1;width:100%;min-width:0;text-overflow:ellipsis}
 .especies .botao[aria-current]{box-shadow:3px 4px 0 var(--marrom)}
 .especies [data-especie="TODOS"][aria-current]{background:var(--marrom);color:var(--creme)}
 .especies [data-especie="CAO"][aria-current]{background:var(--laranja);color:var(--branco)}
@@ -183,6 +181,8 @@ dd{color:var(--texto-suave)}
 .grade-favoritos{margin-top:24px}
 .card-link{display:block;height:100%}
 .card-acoes .indisponivel{flex:1}
+.botao-hero{align-self:flex-start;margin-top:25px}
+.card-editar{width:100%;margin-top:8px}
 .vazio{padding:32px;text-align:center;color:var(--texto-suave)}
 .centro{display:flex;justify-content:center;margin-top:28px}
 
@@ -245,20 +245,19 @@ dd{color:var(--texto-suave)}
   .chamadas{grid-template-columns:1fr}
   .rodape-grade{grid-template-columns:1fr 1fr}
 }
+/* Telas médias: listas em duas colunas */
+@media (max-width:1024px){
+  .refinar{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media (max-width:640px){
   .hero{border-radius:26px}
   .hero-texto{padding:24px 18px}
   .hero-foto{aspect-ratio:1/1;max-height:360px;min-height:0}
   .etiqueta-perfil{top:12px;right:12px;max-width:calc(100% - 40px);font-size:11px}
   .etiqueta-conheca{left:12px;bottom:12px}
-  .busca{flex-direction:column;align-items:stretch;padding:10px 14px}
-  .busca-cidade{flex:none;border-bottom:1.5px solid #fde3a7}
   .filtros{margin-top:28px}
-  .especies,.refinar{width:100%}
   .especies .botao{flex:1;padding-inline:8px}
-  .refinar .seletor{flex:1}
-  .refinar .seletor select{flex:1;min-width:0}
-  .refinar>.botao{width:100%}
+  .refinar .seletor{grid-column:1/-1}
   .grade,.passos,.rodape-grade,.formulario,.detalhe{grid-template-columns:1fr}
   .formulario{padding:20px 16px}
   .formulario-acoes .botao{width:100%}

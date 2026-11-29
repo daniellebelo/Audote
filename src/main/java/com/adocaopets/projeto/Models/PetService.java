@@ -32,15 +32,19 @@ public class PetService {
     }
 
     /** Pets da página inicial: só os disponíveis, filtrados e ordenados. Filtro vazio não restringe. */
-    public List<Pet> listarDisponiveis(String especie, String cidade, String porte, String idade, String ordem) {
+    public List<Pet> listarDisponiveis(String especie, String estado, String cidade, String porte,
+                                       String idade, String ordem) {
         List<Pet> pets = pdao.listarPet();
         pets.removeIf(pet -> !pet.isDisponivel());
 
         if (!especie.equals("TODOS")) {
             pets.removeIf(pet -> !especie.equals(pet.getEspecie()));
         }
+        if (!estado.isEmpty()) {
+            pets.removeIf(pet -> !estado.equals(pet.getEstado()));
+        }
         if (!cidade.isEmpty()) {
-            pets.removeIf(pet -> !cidade.equals(pet.getLocal()));
+            pets.removeIf(pet -> !cidade.equals(pet.getCidade()));
         }
         if (!porte.isEmpty()) {
             pets.removeIf(pet -> !porte.equals(categoriaPorte(pet)));
@@ -56,16 +60,6 @@ public class PetService {
             pets.sort(Comparator.comparingInt(Pet::getId).reversed());
         }
         return pets;
-    }
-
-    /** Cidades que têm algum pet disponível, para a busca da página inicial. */
-    public List<String> listarCidades() {
-        return pdao.listarPet().stream()
-                .filter(Pet::isDisponivel)
-                .map(Pet::getLocal)
-                .distinct()
-                .sorted(Collator.getInstance(Locale.forLanguageTag("pt-BR")))
-                .toList();
     }
 
     public void atualizarPet(Pet pet) {
