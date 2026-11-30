@@ -21,8 +21,8 @@ spring:
       max-request-size: 6MB
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/adocaopet
-    username: postgres
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/adocaopet}
+    username: ${DB_USUARIO:postgres}
     password: ${DB_SENHA}
     driver-class-name: org.postgresql.Driver
 
